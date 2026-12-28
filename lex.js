@@ -40,7 +40,7 @@ async function look(w,pick=0){
  try{I=await load('words')}catch(e){if(last===me)shell(w,'<p class="ln">The lexicon could not be loaded. Check your internet connection and try again.</p>');return}
  const k=bare(w),v=I.words[k]||I.words[k.replace(/^(و|ف)/,'')];
  if(!v||!v.length)h='<p class="ln">No entry was found for this word in this copy of Lane\'s Lexicon.</p>';
- else if(typeof v[0]==='number')h=`<p class="lg">${esc(I.notes[v[0]])}</p><p class="ln">This is a name, a small grammar word or a modern term, so this short note is given in place of a Lane entry.</p>`;
+ else if(typeof v[0]==='number')h=`<p class="lg">${esc(I.notes[v[0]])}</p><p class="ln">This short note is not Lane's. It is given where no entry of his was matched, as with names, small grammar words and modern terms.</p>`;
  else{
   const [ri,ei,ap]=v[pick],root=I.roots[ri];let E;
   try{E=(await load(I.file[ri]))[root]}catch(e){if(last===me)shell(w,'<p class="ln">This entry could not be loaded. Check your internet connection and try again.</p>');return}
