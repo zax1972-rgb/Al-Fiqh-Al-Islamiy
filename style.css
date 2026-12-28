@@ -212,3 +212,5 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .hero .ins{margin-top:12px;min-height:0}.ins:empty{display:none}.ins progress{display:block;width:min(320px,80%);height:8px;margin:0 auto 6px;accent-color:var(--gold)}
 .lanetip{display:flex;align-items:center;gap:16px;margin:16px 0 0;padding:14px 18px;border:1px solid var(--rule);border-radius:16px;background:color-mix(in srgb,var(--gold) 18%,var(--page))}
 .lanetip>div{flex:1;min-width:0}.lanetip p{margin:0}.lanetip p+p{margin-top:4px}.lanetip b{color:var(--rub)}
+
+#foot{padding:16px 16px 28px;text-align:center;font-size:.95rem;color:var(--soft)}#foot:not([hidden]){border-top:1px solid var(--rule)}

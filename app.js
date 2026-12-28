@@ -146,6 +146,20 @@ function about(){
  main.innerHTML=banner(svg(INF),'About this compendium','عن هذه الموسوعة')+(st.lang!=='ar'?`<div class="note"><p>It compares ${n} issues and sub-issues, all taken from one book: al-Fiqh al-Islami wa Adillatuhu by Dr Wahbah al-Zuhayli. There are ${r} references, and each opens the paragraph on al-Maktabah al-Shamilah.</p><p>The short summaries in Arabic and English are not al-Zuhayli's words. They were written by an AI, Claude, from the linked paragraphs, and no scholar has checked them. They are study notes, not fatwas. A summary gives the main view and may leave out conditions, so read the page before teaching it, and ask a qualified scholar before acting on it.</p><p>The daleel is what he cites beside a ruling. Being quoted there does not make a hadith strong: his footnotes give its source and often its grade. Where no Daleel button shows, open the page: he often gives the evidence there. His own preference is shown for ${p} issues; he may state it in others too.</p><p>The chapters on penalties and jihad describe classical law as the book records it. "Issues of today" gives his own view, and some of it dates from before later developments.</p><p>Press and hold an Arabic word to open Edward Lane's Arabic-English Lexicon (1863 to 1893). A program matched the words to his entries, so some may open the wrong one, and a short note stands in for names and modern terms. Lane gives every old meaning, so the fiqh sense may come late in an entry or be missing.</p><p>The book itself is under copyright, so only its headings and the verses and narrations he cites appear here. Volume and page numbers follow the Dar al-Fikr edition. The number after "PDF" is the page in the 3,751-page Shamela PDF of the book, the same number printed at the foot of that page. That PDF is not included here.</p></div>`:'')+
  (st.lang!=='en'?`<div class="note" lang="ar"><p>تقارن هذه الموسوعة ${n} مسألة أصلية وفرعية، كلها من كتاب واحد هو «الفقه الإسلامي وأدلته» للدكتور وهبة الزحيلي، وفيها ${r} إحالة تفتح كل منها الفقرة في المكتبة الشاملة.</p><p>الخلاصات العربية والإنجليزية ليست من كلام الزحيلي، بل كتبها الذكاء الاصطناعي (Claude) من الفقرات المحال إليها، ولم يراجعها أحد من أهل العلم. وهي للدراسة لا للفتوى، وقد لا تذكر بعض القيود، فارجع إلى الصفحة قبل التدريس، واسأل أهل العلم قبل العمل.</p><p>والدليل هو ما استشهد به المؤلف بجوار الحكم، وذكره لا يعني صحة الحديث؛ ففي حواشيه تخريجه وكثيرًا ما يذكر درجته. وحيث لا يظهر زر «الدليل» فافتح الصفحة، فكثيرًا ما يذكره هناك. وذُكر ترجيحه في ${p} مسألة، وقد يرجح في غيرها.</p><p>اضغط مطولًا على أي كلمة عربية لفتح معجم إدوارد لين العربي الإنجليزي. وقد طابق برنامجٌ الكلمات بمداخله، فقد يفتح بعضها مدخلًا غير صحيح، وللأسماء والمصطلحات الحديثة شرح قصير من غير المعجم.</p><p>الكتاب محفوظ الحقوق، ولذلك لم يُنقل منه هنا إلا العناوين وما استشهد به من آيات وآثار. وأرقام الأجزاء والصفحات موافقة لطبعة دار الفكر. والرقم بعد «PDF» هو رقم الصفحة في نسخة الشاملة بصيغة PDF (٣٧٥١ صفحة)، وهو المطبوع أسفل الصفحة فيها، وليست تلك النسخة مرفقة هنا.</p></div>`:'');
 }
+// Visitors: GoatCounter, no cookies and nothing personal. Each browser is counted once, on its first visit to the website
+const GC='https://zax1972.goatcounter.com/',VP='/Al-Fiqh-Al-Islamiy/visitor';
+let seen=0;
+function footer(){const f=$('#foot');if(!f)return;f.hidden=!seen;if(seen)f.innerHTML=`👁️ ${one(`${seen.toLocaleString('en-GB')} unique visitor${seen===1?'':'s'}`,`عدد الزوار: ${seen.toLocaleString('en-GB')}`)}`}
+if(/\.github\.io$/.test(location.hostname)){
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const first=!get('zfiqh-visited');seen=+get('zfiqh-visitors')||0;footer();
+ fetch(GC+'counter/'+encodeURIComponent(VP)+'.json').then(r=>r.json()).then(j=>{
+  seen=Math.max(seen,(+String(j.count).replace(/\D/g,'')||0)+(first?1:0),1);set('zfiqh-visitors',seen);footer();
+ }).catch(()=>0);
+ window.goatcounter={no_onload:true};const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=GC+'count';
+ g.onload=()=>{window.goatcounter.count({path:'/Al-Fiqh-Al-Islamiy/',title:'Fiqh Compendium from al-Zuhayli'});if(first){window.goatcounter.count({path:VP,title:'Al-Fiqh Al-Islamiy: new visitor'});set('zfiqh-visited','1')}};
+ document.head.appendChild(g);
+}
 function route(keep){
  const h=location.hash.slice(1),y=scrollY;nav.classList.remove('open');$('#shade').hidden=true;$('#menu').setAttribute('aria-expanded','false');
  if($('#q').value.trim().length>1&&keep)results($('#q').value);
@@ -155,7 +169,7 @@ function route(keep){
  scrollTo(0,keep?y:0);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.l){st.lang=d.l;save();chrome();route(true)}
+ if(d.l){st.lang=d.l;save();chrome();footer();route(true)}
  else if(d.s){st.on=Object.keys(SCH).filter(s=>s===d.s?!st.on.includes(s):st.on.includes(s)).join('');save();chrome();route(true)}
  else if(d.a==='install')install();
  else if(d.a==='daleel'){st.d=!st.d;save();route(true)}
