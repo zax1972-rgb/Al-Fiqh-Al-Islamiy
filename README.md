@@ -12,3 +12,5 @@ The book is under copyright. Only its headings, and the verses and narrations it
 - `chapters.json`: the chapters and their order
 - `headings.json`: the book's headings, with links
 - `index.html`, `style.css`, `app.js`, `fonts/`: the website
+- `lex.js`, `lex/`: press and hold an Arabic word to read it in Edward Lane's Arabic-English Lexicon. A program matched the words, so some may open the wrong entry. Short meanings marked as not Lane's were written by Claude. Lane's text: the GPL-licensed Mujamalat dictionary data
+- `manifest.webmanifest`, `sw.js`, `offline.json`, `icons/`: installing the site and using it without internet. After changing any file, these need new version numbers

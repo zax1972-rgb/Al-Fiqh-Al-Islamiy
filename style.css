@@ -188,3 +188,27 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 #top button,#top input{color:#fff}#lang [aria-pressed=true]{color:#1d2b10!important}#top .sw[aria-pressed=true]{color:var(--t)}
 
 .ref .pdf{opacity:.8;white-space:nowrap}
+
+/* Lane's Lexicon */
+@media (pointer:coarse){[lang=ar]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,#lex [lang=ar]{-webkit-user-select:text;user-select:text}}
+#lexback{position:fixed;inset:0;z-index:30;background:#04140f66}
+#lexmark{position:fixed;z-index:31;background:#e3c16f73;border-radius:5px;pointer-events:none}
+#lex{position:fixed;z-index:32;inset:auto 0 0;margin:auto;max-width:680px;max-height:72vh;display:flex;flex-direction:column;background:var(--page);color:var(--ink);border:2px solid var(--gold);border-bottom:0;border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -8px 40px #0006;direction:ltr;text-align:left}
+#lex header{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;background:var(--deep);color:#fff}
+#lex header b{font-size:1.75rem;line-height:1.4;color:var(--gold)}#lex header span{flex:1;font-size:.9rem;color:#dbe9e3}
+#lex button{border:0;background:none;color:inherit;min-height:44px}
+#lex .lx{font-size:1.8rem;line-height:1;min-width:44px;color:#fff}#lex .lcopy{border:1px solid #ffffff66;border-radius:20px;padding:4px 14px;min-height:38px;color:#fff;font-size:.88rem}
+.lbody{overflow:auto;overscroll-behavior:contain;padding:14px 18px 34px;outline:0;line-height:1.6}
+.lbody p{margin:0 0 10px}.lbody [lang=ar]{font-size:1.2em;line-height:1.5}.lbody .la{display:inline;direction:rtl;unicode-bidi:isolate}
+.lr b{color:var(--rub);display:inline-block}.lr .la2{color:var(--soft);font-size:.92rem}#lex .la2 button{border:1px solid var(--rule);border-radius:9px;padding:0 12px;color:var(--rub);margin-inline-start:4px}
+.lg{font-size:1.18rem;line-height:1.45;font-weight:600}.ln{color:var(--soft);font-size:.92rem}
+.le{background:var(--bg);border-radius:12px;padding:12px 15px 6px;margin-bottom:14px}.le h4{margin:0 0 4px;color:var(--rub);font-size:1.5rem!important}
+#lex .lmore{color:var(--rub);text-decoration:underline;padding:0 4px}
+.lbody h5{margin:18px 0 6px;font-size:.98rem;color:var(--goldink)}
+.lo{border-top:1px solid var(--rule)}.lo summary{display:flex;align-items:center;gap:12px;min-height:46px}.lo summary [lang=ar]{flex:none;max-width:60%}.lo summary small{flex:1;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Home: install and Lane's Lexicon */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}.ctas .cta{margin:0;border:0;font:inherit;font-weight:600;cursor:pointer}
+.cta.alt{background:#0000;color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}.cta.alt:hover{background:#ffffff1f}.cta.alt svg{color:var(--gold)}
+.hero .ins{margin-top:12px;min-height:0}.ins:empty{display:none}.ins progress{display:block;width:min(320px,80%);height:8px;margin:0 auto 6px;accent-color:var(--gold)}
+.lanetip{display:flex;align-items:center;gap:16px;margin:16px 0 0;padding:14px 18px;border:1px solid var(--rule);border-radius:16px;background:color-mix(in srgb,var(--gold) 18%,var(--page))}
+.lanetip>div{flex:1;min-width:0}.lanetip p{margin:0}.lanetip p+p{margin-top:4px}.lanetip b{color:var(--rub)}
