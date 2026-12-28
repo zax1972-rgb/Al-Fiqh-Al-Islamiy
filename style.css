@@ -186,3 +186,5 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .vols{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;--c:var(--rub);--f:var(--deep2);--t:#fff;padding:0;margin:18px 0;list-style:none}
 .vols a{display:block;background:var(--page);border:1px solid var(--rule);border-radius:14px;padding:12px 16px;text-decoration:none;min-height:72px}.vols a:hover{border-color:var(--rub)}.vols b{display:block;color:var(--rub)}
 #top button,#top input{color:#fff}#lang [aria-pressed=true]{color:#1d2b10!important}#top .sw[aria-pressed=true]{color:var(--t)}
+
+.ref .pdf{opacity:.8;white-space:nowrap}
